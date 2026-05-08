@@ -1,0 +1,283 @@
+=== T=6 trajectory on held-out 2000:2095 (x4, n=384) ===
+==============================================================================================================================
+POLICY EVALS
+==============================================================================================================================
+policy           file                                  n    mean    ±95CI    med    min    max    >=7   >=12    >13   act     ok  broken   noop    am3
+pi0              pi0.jsonl                           384    8.09 ±  0.41    7.0    0.0   13.0    64%    44%     0%   1.9   94%      6%     5%    44%
+pi1              pi1.jsonl                           384    8.33 ±  0.42    7.0    0.0   13.0    64%    44%     0%   1.9   93%      5%     5%    44%
+pi2              pi2.jsonl                           384    8.24 ±  0.39    7.0    0.0   13.0    64%    45%     0%   1.9   93%      3%     6%    45%
+pi3              pi3.jsonl                           384    8.49 ±  0.37    7.0    0.0   13.0    66%    46%     0%   2.0   93%      1%     5%    46%
+pi4              pi4.jsonl                           384    8.76 ±  0.37    8.0    0.0   13.0    68%    48%     0%   2.1   92%      1%     4%    48%
+pi5              pi5.jsonl                           384    9.22 ±  0.37   12.0    0.0   13.0    70%    50%     0%   2.1   93%      0%     3%    50%
+pi6              pi6.jsonl                           384    9.26 ±  0.36   12.0    0.0   13.0    72%    53%     0%   2.2   92%      0%     3%    53%
+
+==============================================================================================================================
+POLICY METADATA
+==============================================================================================================================
+id               action_layer     action_layer_version   parser_mode    prompt_version                      
+pi0              object_json      object_json            forgiving      agent_object_json                   
+pi1              object_json      object_json            forgiving      agent_object_json                   
+pi2              object_json      object_json            forgiving      agent_object_json                   
+pi3              object_json      object_json            forgiving      agent_object_json                   
+pi4              object_json      object_json            forgiving      agent_object_json                   
+pi5              object_json      object_json            forgiving      agent_object_json                   
+pi6              object_json      object_json            forgiving      agent_object_json                   
+
+==============================================================================================================================
+PAIRED DELTAS
+==============================================================================================================================
+Valid only when the policy files are held-out evals over the same seed/sample keys.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0->pi1                      384       +0.238 [ +0.140,  +0.335]
+pi1->pi2                      384       -0.087 [ -0.203,  +0.039]
+pi2->pi3                      384       +0.250 [ +0.109,  +0.400]
+pi3->pi4                      384       +0.269 [ +0.132,  +0.412]
+pi4->pi5                      384       +0.457 [ +0.329,  +0.601]
+pi5->pi6                      384       +0.047 [ -0.110,  +0.214]
+
+==============================================================================================================================
+MAIN CRITERION
+==============================================================================================================================
+Criterion: held-out cumulative gain must exceed the largest single-step held-out gain.
+cumulative pi0->pi6: +1.174 [+0.923, +1.429] paired_n=384
+max single-step gain: +0.457
+criterion cumulative > max_step: PASS
+
+==============================================================================================================================
+BROKEN-CONDITIONED DELTA  (pi0 not-broken subset; 22/384 keys excluded)
+==============================================================================================================================
+Tests whether cumulative gain survives after excluding rollouts where the baseline emitted destructive JSON.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0->pi1                      362       +0.192 [ +0.107,  +0.273]
+pi1->pi2                      362       -0.200 [ -0.297,  -0.098]
+pi2->pi3                      362       +0.163 [ +0.032,  +0.301]
+pi3->pi4                      362       +0.253 [ +0.119,  +0.398]
+pi4->pi5                      362       +0.457 [ +0.323,  +0.593]
+pi5->pi6                      362       +0.039 [ -0.118,  +0.207]
+pi0->pi6 (cum)                362       +0.903 [ +0.683,  +1.134]
+
+=== Matched-compute control: pi_single (192 single-stage) vs pi6 (6x32 staged) ===
+==============================================================================================================================
+POLICY EVALS
+==============================================================================================================================
+policy           file                                  n    mean    ±95CI    med    min    max    >=7   >=12    >13   act     ok  broken   noop    am3
+pi0              pi0.jsonl                           384    8.09 ±  0.41    7.0    0.0   13.0    64%    44%     0%   1.9   94%      6%     5%    44%
+pi_single        pi_single.jsonl                     384    9.63 ±  0.33   12.0    0.0   13.0    77%    60%     0%   2.4   93%      0%     3%    60%
+pi6              pi6.jsonl                           384    9.26 ±  0.36   12.0    0.0   13.0    72%    53%     0%   2.2   92%      0%     3%    53%
+
+==============================================================================================================================
+POLICY METADATA
+==============================================================================================================================
+id               action_layer     action_layer_version   parser_mode    prompt_version                      
+pi0              object_json      object_json            forgiving      agent_object_json                   
+pi_single        object_json      object_json            forgiving      agent_object_json                   
+pi6              object_json      object_json            forgiving      agent_object_json                   
+
+==============================================================================================================================
+PAIRED DELTAS
+==============================================================================================================================
+Valid only when the policy files are held-out evals over the same seed/sample keys.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0->pi_single                384       +1.539 [ +1.260,  +1.832]
+pi_single->pi6                384       -0.365 [ -0.568,  -0.183]
+
+==============================================================================================================================
+MAIN CRITERION
+==============================================================================================================================
+Criterion: held-out cumulative gain must exceed the largest single-step held-out gain.
+cumulative pi0->pi6: +1.174 [+0.923, +1.429] paired_n=384
+max single-step gain: +1.539
+criterion cumulative > max_step: MISS
+
+==============================================================================================================================
+BROKEN-CONDITIONED DELTA  (pi0 not-broken subset; 22/384 keys excluded)
+==============================================================================================================================
+Tests whether cumulative gain survives after excluding rollouts where the baseline emitted destructive JSON.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0->pi_single                362       +1.287 [ +1.009,  +1.576]
+pi_single->pi6                362       -0.384 [ -0.600,  -0.185]
+pi0->pi6 (cum)                362       +0.903 [ +0.683,  +1.134]
+
+=== Oracle regret on held-out 2000:2095 ===
+==============================================================================================================================
+POLICY EVALS
+==============================================================================================================================
+policy           file                                  n    mean    ±95CI    med    min    max    >=7   >=12    >13   act     ok  broken   noop    am3
+pi0              pi0.jsonl                           384    8.09 ±  0.41    7.0    0.0   13.0    64%    44%     0%   1.9   94%      6%     5%    44%
+pi6              pi6.jsonl                           384    9.26 ±  0.36   12.0    0.0   13.0    72%    53%     0%   2.2   92%      0%     3%    53%
+
+==============================================================================================================================
+POLICY METADATA
+==============================================================================================================================
+id               action_layer     action_layer_version   parser_mode    prompt_version                      
+pi0              object_json      object_json            forgiving      agent_object_json                   
+pi6              object_json      object_json            forgiving      agent_object_json                   
+
+==============================================================================================================================
+ORACLE METADATA
+==============================================================================================================================
+id               action_layer     action_layer_version   parser_mode    prompt_version                      
+oracle_repair    object_json      object_json            forgiving      agent_object_json                   
+oracle_am3       object_json      object_json            forgiving      agent_object_json                   
+
+==============================================================================================================================
+PAIRED DELTAS
+==============================================================================================================================
+Valid only when the policy files are held-out evals over the same seed/sample keys.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0->pi6                      384       +1.174 [ +0.935,  +1.419]
+
+==============================================================================================================================
+MAIN CRITERION
+==============================================================================================================================
+Criterion: held-out cumulative gain must exceed the largest single-step held-out gain.
+cumulative pi0->pi6: +1.174 [+0.923, +1.429] paired_n=384
+max single-step gain: +1.174
+criterion cumulative > max_step: MISS
+
+==============================================================================================================================
+BROKEN-CONDITIONED DELTA  (pi0 not-broken subset; 22/384 keys excluded)
+==============================================================================================================================
+Tests whether cumulative gain survives after excluding rollouts where the baseline emitted destructive JSON.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0->pi6                      362       +0.903 [ +0.678,  +1.133]
+pi0->pi6 (cum)                362       +0.903 [ +0.683,  +1.134]
+
+==============================================================================================================================
+ORACLE REGRET
+==============================================================================================================================
+policy           oracle           paired_n   mean_oracle_minus_policy           bootstrap_95CI
+pi0              oracle_repair          96                     -2.052 [ -2.823,  -1.250]
+pi0              oracle_am3             96                     +4.114 [ +3.325,  +4.902]
+pi6              oracle_repair          96                     -3.608 [ -4.371,  -2.834]
+pi6              oracle_am3             96                     +2.558 [ +1.824,  +3.339]
+
+=== Scaffolding ablation (bare prompt: pi0_bare -> pi1_bare on held-out 2000:2095) ===
+==============================================================================================================================
+POLICY EVALS
+==============================================================================================================================
+policy           file                                  n    mean    ±95CI    med    min    max    >=7   >=12    >13   act     ok  broken   noop    am3
+pi0_bare         pi0_bare.jsonl                      384    3.65 ±  0.33    5.0    0.0   13.0    29%     1%     0%   1.5   20%     17%    51%     1%
+pi1_bare         pi1_bare.jsonl                      384    3.68 ±  0.32    5.0    0.0   13.0    29%     1%     0%   1.6   22%     19%    46%     1%
+
+==============================================================================================================================
+POLICY METADATA
+==============================================================================================================================
+id               action_layer     action_layer_version   parser_mode    prompt_version                      
+pi0_bare         object_json      object_json            forgiving      agent_object_json_bare              
+pi1_bare         object_json      object_json            forgiving      agent_object_json_bare              
+
+==============================================================================================================================
+PAIRED DELTAS
+==============================================================================================================================
+Valid only when the policy files are held-out evals over the same seed/sample keys.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0_bare->pi1_bare            384       +0.032 [ -0.042,  +0.113]
+
+==============================================================================================================================
+MAIN CRITERION
+==============================================================================================================================
+Criterion: held-out cumulative gain must exceed the largest single-step held-out gain.
+cumulative pi0_bare->pi1_bare: +0.032 [-0.041, +0.113] paired_n=384
+max single-step gain: +0.032
+criterion cumulative > max_step: MISS
+
+==============================================================================================================================
+BROKEN-CONDITIONED DELTA  (pi0_bare not-broken subset; 64/384 keys excluded)
+==============================================================================================================================
+Tests whether cumulative gain survives after excluding rollouts where the baseline emitted destructive JSON.
+comparison               paired_n   mean_delta           bootstrap_95CI
+pi0_bare->pi1_bare            320       +0.023 [ -0.061,  +0.117]
+pi0_bare->pi1_bare (cum)      320       +0.023 [ -0.062,  +0.115]
+
+=== Training curves (per-stage rollout summary) ===
+====================================================================================================
+ADAPTER MAPPING (each training log produced one adapter)
+====================================================================================================
+train log                        adapter      parent     scaffolding   steps
+train_20260507_015505            pi1          pi0        full             32
+train_20260507_015927            pi2          pi1        full             32
+train_20260507_020356            pi3          pi2        full             32
+train_20260507_020830            pi4          pi3        full             32
+train_20260507_021301            pi5          pi4        full             32
+train_20260507_021735            pi6          pi5        full             32
+train_20260507_022210            pi_single    pi0        full            192
+train_20260507_024819            pi1_bare     pi0        bare             32
+
+====================================================================================================
+TRAINING CURVES (per-stage summary)
+====================================================================================================
+stage                            adapter    scaf      n   mean   std   >=7   >=12   brk  noop   am2   am3  parse   coll
+train_20260507_015505            pi1        full    128   8.96  4.19   78%    53%    9%    5%   22%   53%    95%   0.0%
+train_20260507_015927            pi2        full    128   9.09  4.24   80%    55%    9%    4%   23%   55%    96%   0.0%
+train_20260507_020356            pi3        full    128   9.16  3.72   84%    57%    5%    5%   25%   57%    95%   0.8%
+train_20260507_020830            pi4        full    128   9.45  3.57   84%    54%    2%    5%   27%   54%    95%   0.0%
+train_20260507_021301            pi5        full    128   9.90  3.11   88%    59%    0%    2%   27%   59%    98%   0.4%
+train_20260507_021735            pi6        full    128   9.86  2.80   89%    61%    0%    2%   27%   61%    98%   0.4%
+train_20260507_022210            pi_single  full    768   9.01  3.69   74%    51%    2%    5%   21%   51%    95%   0.5%
+train_20260507_024819            pi1_bare   bare    128   4.13  3.19   41%     1%   17%   51%   20%    1%    77%  25.8%
+
+====================================================================================================
+PER-STEP CURVES (group_size=4, sparkline of stage)
+Within-group reward std is the GRPO advantage-signal proxy: stages where
+group-mates score similarly produce small advantages and weak gradients.
+====================================================================================================
+
+[train_20260507_015505]  (32 steps)  -> pi1 (parent=pi0, full)
+  reward          ▃▇▇▇▇▇▇▄▇ ▇▇▆▃▆ ▇▄▄▄▃▄▇▇▇▅▂█▃▇ ▄  [0.00 ... 12.73]
+  reward_std@grp           ▄  ▆▆▆▄         ▇█ ▆     [0.00 ... 4.00]
+  am3_rate         ██████ █ ██▆ ▆ █     ███▄ █ █    [0.00 ... 1.00]
+  broken                       ▂ ▆          ▄ ▂ █   [0.00 ... 1.00]
+  parse_ok        █████████▂█████████████████████   [0.00 ... 1.00]
+
+[train_20260507_015927]  (32 steps)  -> pi2 (parent=pi1, full)
+  reward          ▃▇▇▇▇▇▇▄▇ ▇▇█▂▇ ▇▄▄▄▃▄█▇▆▆▄▇▁▇▂▅  [0.00 ... 12.75]
+  reward_std@grp    ▁ ▁ ▁ ▁ ▁▁ █ ▄▁      ▁▇▇  ▆ █▅  [0.00 ... 3.50]
+  am3_rate         ██████ █ ███ █ █     ██▆▆ █ █ ▂  [0.00 ... 1.00]
+  broken                   ▅   ▅ █            █ ▅   [0.00 ... 0.75]
+  parse_ok        █████████▂█████████████████████   [0.25 ... 1.00]
+
+[train_20260507_020356]  (32 steps)  -> pi3 (parent=pi2, full)
+  reward          ▂▇▇▇▇▇▇▄▇ ▇▇▇ ▇ ▇▄▄▄▂▄▇▇▇▇▂▇▄█▄▄  [1.25 ... 12.46]
+  reward_std@grp           ▅   █ ▅          █    ▅  [0.00 ... 3.03]
+  am3_rate         ██████ █ ███ █ █     ████ █ █ ▂  [0.00 ... 1.00]
+  broken                       ▅ █          ▂       [0.00 ... 0.75]
+  parse_ok        █████████ ███▅█████████████████   [0.25 ... 1.00]
+
+[train_20260507_020830]  (32 steps)  -> pi4 (parent=pi3, full)
+  reward          ▁▇▇▇▇▇▇▃▇ ▇▇▆▂▇ █▃▃▃▁▃▇█▇▄▃▇▃▇▂▃  [2.50 ... 13.00]
+  reward_std@grp     ▁  ▁  ▅  ▇▆ ▄         █    ▆   [0.00 ... 3.82]
+  am3_rate         ██████ █ ██▆ █ █     ███▄ █ █    [0.00 ... 1.00]
+  broken                       █ █              █   [0.00 ... 0.25]
+  parse_ok        █████████▄█████████████████████   [0.00 ... 1.00]
+
+[train_20260507_021301]  (32 steps)  -> pi5 (parent=pi4, full)
+  reward          ▁▇▇▇▇▇▇▂▆ ▇▇█▂▇▁▇▂▅▂▂▂▇▇▇▆▂▇▂▇▂▆  [3.75 ... 12.75]
+  reward_std@grp    ▁▁▁▁▁ ▆▅▁▁▁   ▁ ▆ █ ▁ ▁▇ ▁   ▅  [0.00 ... 3.25]
+  am3_rate         ██████ ▆ ███ █ █ ▄ ▂ ███▆ █ █ ▆  [0.00 ... 1.00]
+  broken                                            [0.00 ... 0.00]
+  parse_ok        █████████ █████████████████████   [0.75 ... 1.00]
+
+[train_20260507_021735]  (32 steps)  -> pi6 (parent=pi5, full)
+  reward           ▇▇▇▇▇▇▃▇ ▇▇█▂▇ ▇▂▂▃▄▂█▇▇▇▂▇▂▇▂▄  [5.00 ... 12.25]
+  reward_std@grp         ▄           ▄█          ▅  [0.00 ... 3.77]
+  am3_rate         ██████▂█ ███ █ █  ▂▄ ████ █ █ ▄  [0.00 ... 1.00]
+  broken                                            [0.00 ... 0.00]
+  parse_ok        ███████████████████████████████   [0.50 ... 1.00]
+
+[train_20260507_022210]  (192 steps)  -> pi_single (parent=pi0, full)
+  reward          ▃▇▄▇ ▄▇▄▃▇▄▃▄▇▃▇▄▃▁▇▂▇▇▄▃▇▇▇▇▇▃▇▃▄▇▇▄▇▇▅▇▃▆▇▅▄▃▇▄▃  [0.00 ... 13.00]
+  reward_std@grp      ▃   ▄         ▃ █               ▅  ▃  ▄ ▄       [0.00 ... 5.32]
+  am3_rate         █ █  █  █   █ █   █▂██  █████ █  ██▂██▄█ ▄█▄  █    [0.00 ... 1.00]
+  broken              █   ▂                                           [0.00 ... 0.75]
+  parse_ok        ██████████████████▄█▆█████████████████████████████  [0.00 ... 1.00]
+
+[train_20260507_024819]  (32 steps)  -> pi1_bare (parent=pi0, bare)
+  reward          ▃▆▆▆▆▄▆▃█ ▆▄▄ ▄ ▅ ▃   ▆▆▄▄ ▆ ▆ ▆  [0.00 ... 8.50]
+  reward_std@grp  ▄      █▅       ▁ █               [0.00 ... 3.50]
+  am3_rate                █                         [0.00 ... 0.25]
+  broken                       ▆ ▆ ▆ ▄█▄    ▂ ▆ ▂   [0.00 ... 1.00]
+  parse_ok        ▅▂█▅▅  ▂▂▂████▅██▅▂██▂███▅ ▅██▅▅  [0.25 ... 1.00]
+
+=== Auto-filling RESULTS.md ===
+[fill_results] wrote /home/tax/Desktop/fun/RESULTS.md; criterion: MISS

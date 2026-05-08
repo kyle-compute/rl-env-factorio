@@ -1,0 +1,8 @@
+{
+  "name": "trial",
+  "version": "0.1.0",
+  "title": "Green-science iterated-policy-improvement harness",
+  "author": "trial",
+  "factorio_version": "2.0",
+  "dependencies": ["base"]
+}

@@ -1,0 +1,13 @@
+.venv/
+.claude/
+__pycache__/
+*.py[cod]
+
+logs/server_*.log
+logs/**/*.console.log
+
+*.deb
+
+*.tmp
+*.tmp.*
+.*.tmp.jsonl
